@@ -22,13 +22,13 @@ Run the built-in zero-dependency scaffolder to copy selected modules directly in
 
 ```bash
 # Interactive module selector
-node C:/Users/HomePC/mktf-starter-kit/create-nexus-app.cjs ../my-new-saas
+node <PATH_TO_NEXUS_SAAS_KIT>/create-nexus-app.cjs ../my-new-saas
 
 # Non-interactive preset (Core RBAC + Design System + Mobile Back Nav + Paystack Escrow)
-node C:/Users/HomePC/mktf-starter-kit/create-nexus-app.cjs ../my-new-saas --modules=01,02,03,08
+node <PATH_TO_NEXUS_SAAS_KIT>/create-nexus-app.cjs ../my-new-saas --modules=01,02,03,08
 
 # Install all 12 foundational modules at once
-node C:/Users/HomePC/mktf-starter-kit/create-nexus-app.cjs ../my-new-saas --all
+node <PATH_TO_NEXUS_SAAS_KIT>/create-nexus-app.cjs ../my-new-saas --all
 ```
 
 Each scaffolded project receives a `nexus-kit.manifest.json` tracking installed modules and strict LF line-ending configs (`.editorconfig`, `.gitattributes`).

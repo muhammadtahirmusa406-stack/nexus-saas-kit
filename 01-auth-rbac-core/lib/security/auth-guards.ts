@@ -44,7 +44,7 @@ export async function requireStaff() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('role, child_shop_id')
+    .select('role, tenant_id')
     .eq('id', user.id)
     .maybeSingle();
 
@@ -58,14 +58,14 @@ export async function requireStaff() {
       user,
       role,
       isAdmin: true,
-      shopId: (profile?.child_shop_id as string | null) ?? null,
+      shopId: (profile?.tenant_id as string | null) ?? null,
     };
   }
 
-  let shopId: string | null = (profile?.child_shop_id as string | null) ?? null;
+  let shopId: string | null = (profile?.tenant_id as string | null) ?? null;
   if (!shopId) {
     const { data: ownedShop } = await supabase
-      .from('child_shops')
+      .from('tenants')
       .select('id, status')
       .eq('owner_profile_id', user.id)
       .eq('status', 'active')
@@ -74,7 +74,7 @@ export async function requireStaff() {
     shopId = ownedShop?.id ?? null;
   } else {
     const { data: assignedShop } = await supabase
-      .from('child_shops')
+      .from('tenants')
       .select('id, status')
       .eq('id', shopId)
       .maybeSingle();
