@@ -15,3 +15,20 @@ A domain-agnostic, production-hardened starter library for **Next.js (App Router
 10. `10-custom-quotes-negotiation/` — Request-for-quote (RFQ) intake, itemized pricing builder, and threaded counter-offers.
 11. `11-public-status-tracker/` — Frictionless public lookup via reference code or phone/email with live milestone timelines.
 12. `12-custody-handover-batch-ops/` — QR + PIN chain-of-custody verification, batch table operations, and client-side canvas image compression.
+
+## Quick Start: Assemble a New Project via CLI
+
+Run the built-in zero-dependency scaffolder to copy selected modules directly into any Next.js project:
+
+```bash
+# Interactive module selector
+node C:/Users/HomePC/mktf-starter-kit/create-nexus-app.cjs ../my-new-saas
+
+# Non-interactive preset (Core RBAC + Design System + Mobile Back Nav + Paystack Escrow)
+node C:/Users/HomePC/mktf-starter-kit/create-nexus-app.cjs ../my-new-saas --modules=01,02,03,08
+
+# Install all 12 foundational modules at once
+node C:/Users/HomePC/mktf-starter-kit/create-nexus-app.cjs ../my-new-saas --all
+```
+
+Each scaffolded project receives a `nexus-kit.manifest.json` tracking installed modules and strict LF line-ending configs (`.editorconfig`, `.gitattributes`).
