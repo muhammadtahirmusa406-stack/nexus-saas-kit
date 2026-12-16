@@ -99,7 +99,7 @@ async function main() {
   }
 
   // Always copy root .editorconfig and .gitattributes if present
-  for (const rootConfig of [".editorconfig", ".gitattributes"]) {
+  for (const rootConfig of [".editorconfig", ".gitattributes", "AGENTS.md"]) {
     const srcCfg = path.join(KIT_ROOT, rootConfig);
     if (fs.existsSync(srcCfg)) {
       fs.copyFileSync(srcCfg, path.join(targetDir, rootConfig));
