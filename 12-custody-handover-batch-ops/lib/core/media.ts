@@ -34,3 +34,23 @@ export async function compressImageForUpload(
     img.src = url;
   });
 }
+
+export async function uploadCompressedAsset(
+  supabase: { storage: { from: (bucket: string) => { upload: Function; getPublicUrl: Function } } },
+  bucket: string,
+  folderPath: string,
+  file: File
+): Promise<{ publicUrl: string; path: string }> {
+  const optimized = await compressImageForUpload(file);
+  const safeName = `${Date.now()}-${optimized.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+  const storagePath = `${folderPath.replace(/^\/|\/$/g, "")}/${safeName}`;
+
+  const { error } = await supabase.storage
+    .from(bucket)
+    .upload(storagePath, optimized, { upsert: false, contentType: optimized.type });
+
+  if (error) throw new Error(error.message || "Storage upload failed.");
+
+  const { data } = supabase.storage.from(bucket).getPublicUrl(storagePath);
+  return { publicUrl: data.publicUrl, path: storagePath };
+}

@@ -36,3 +36,11 @@ create policy "Owners manage own settlement accounts"
 create policy "Recipients view own payouts"
   on public.escrow_payouts for select
   using (recipient_id = auth.uid());
+
+create table if not exists public.webhook_events (
+  id uuid primary key default gen_random_uuid(),
+  event_key text unique not null,
+  provider text not null,
+  payload jsonb not null default '{}'::jsonb,
+  processed_at timestamptz not null default now()
+);
